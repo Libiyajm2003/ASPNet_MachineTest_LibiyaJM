@@ -1,0 +1,69 @@
+@model IEnumerable<Student>
+@{
+    ViewData["Title"] = "Registered Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Registered Students</h2>
+    <div class="btn-group">
+        <a asp-action="Register" class="btn btn-outline-primary">New Registration</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No registrations yet. Start by <a asp-action="Register">adding a student</a>.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>DOB</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Qualifications</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.StudentId</td>
+                    <td>@student.FirstName @student.LastName</td>
+                    <td>@student.Age</td>
+                    <td>@student.Dob.ToString("dd-MMM-yyyy")</td>
+                    <td>@student.Gender</td>
+                    <td>@student.Email</td>
+                    <td>@student.Phone</td>
+                    <td>
+                        @if (student.Qualifications?.Any() == true)
+                        {
+                            <ul class="list-unstyled mb-0">
+                                @foreach (var q in student.Qualifications)
+                                {
+                                    <li>
+                                        <strong>@q.CourseName</strong> - @q.University (@q.YearOfPassing) - @q.Percentage%
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No qualifications</span>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+

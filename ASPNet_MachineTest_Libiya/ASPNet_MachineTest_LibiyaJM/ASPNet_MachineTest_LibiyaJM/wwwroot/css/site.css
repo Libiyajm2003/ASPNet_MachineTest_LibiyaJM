@@ -1,0 +1,18 @@
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f8fb;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.hero-icon {
+    max-width: 220px;
+    opacity: 0.8;
+}
+
+table ul {
+    margin-bottom: 0;
+}
+
